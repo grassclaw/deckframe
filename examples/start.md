@@ -1,5 +1,5 @@
 # The one-day handoff
-Mesa Creek Station, January 2027
+Mesa Creek Station, a fictional example for January 2027
 
 ## A valve arrives one day before installation
 Who will confirm delivery?

@@ -19,7 +19,7 @@
   <img src="docs/reveal.gif" width="960" alt="Two checks appear, converge at field review and lead to the crew handoff.">
 </picture>
 
-The buyer confirms delivery. The engineer resolves a support question. Both checks converge before the piping crew starts. This preview loops, but in the meeting you control each reveal.
+**Mesa Creek Station is fictional.** In this example, a buyer confirms delivery and an engineer resolves a support question before the piping crew starts. The preview loops. In the meeting, you control each reveal.
 
 <!-- markframe:block:start:start -->
 <a id="start"></a>
