@@ -93,7 +93,11 @@ fn run(task: Task) -> Result<Value> {
         } => (source, Some((format, out_dir, steps, no_notes))),
     };
     let deck = model::read(&source)?;
-    let mut show = scene::layout(deck, source.parent().unwrap_or(Path::new(".")))?;
+    let base = source
+        .parent()
+        .filter(|dir| !dir.as_os_str().is_empty())
+        .unwrap_or(Path::new("."));
+    let mut show = scene::layout(deck, base)?;
     let mut files = Vec::new();
     if let Some((format, dir, steps, strip)) = build {
         if strip {

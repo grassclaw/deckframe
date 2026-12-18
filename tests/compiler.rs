@@ -99,6 +99,18 @@ fn refuses_to_clobber_source() {
     assert_eq!(fs::read_to_string(path).unwrap(), "original")
 }
 #[test]
+fn resolves_images_beside_a_bare_source_name() {
+    let output = Command::new(env!("CARGO_BIN_EXE_deckframe"))
+        .current_dir("examples")
+        .args(["check", "handoff.json", "--json"])
+        .output()
+        .unwrap();
+    let result: Value = serde_json::from_slice(&output.stdout).unwrap();
+    assert!(output.status.success(), "{result}");
+    assert_eq!(result["builds"], 18);
+}
+
+#[test]
 fn handles_path_with_spaces() {
     let dir = tempdir().unwrap();
     let path = dir.path().join("a new deck.json");
