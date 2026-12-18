@@ -1,5 +1,7 @@
 """Optional end-to-end test of the offline editor and the standalone player."""
 import sys, tempfile, zipfile
+if not __debug__:
+    raise SystemExit("Browser checks require Python assertions")
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 

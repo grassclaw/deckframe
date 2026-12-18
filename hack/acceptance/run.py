@@ -4,10 +4,14 @@ from pathlib import Path
 import subprocess
 import re
 
+if not __debug__:
+    raise SystemExit("Acceptance checks require Python assertions")
+
 ledger = json.loads(Path('docs/PHASES.md').read_text().split('---', 2)[1])
 proofs = json.loads(Path('hack/acceptance/phases.json').read_text())
 assert ledger['schema']=='phases/v1'
 seen=set()
+automatic=0
 for phase in ledger['phases']:
     key=phase['id']
     assert key in proofs and key not in seen and set(phase['depends_on'])<=seen, key
@@ -27,6 +31,9 @@ for phase in ledger['phases']:
         print(key, 'manual check excluded from this run, see', gate)
     else:
         subprocess.run([str(gate),*spec.get('args',[])], check=True)
+        automatic+=1
+if not automatic:
+    raise SystemExit("No automatic acceptance gate ran")
 assert set(proofs)==seen
 for path in [*Path('.').glob('*.md'), *Path('docs').rglob('*.md')]:
     for target in re.findall(r'\]\(([^) ]+)\)',path.read_text()):

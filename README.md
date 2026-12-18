@@ -124,7 +124,7 @@ The build embeds WebAssembly, fonts and the demonstration in `dist/Studio.html`.
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="./docs/readme/assets/section-project.svg"/><source media="(prefers-color-scheme: light)" srcset="./docs/readme/assets/section-project-light.svg"/><img src="./docs/readme/assets/section-project.svg" alt=""/></picture> Project resources
 <!-- markframe:block:project:end -->
 
-Deckframe is an MIT-licensed preview. Run `make check` for automated verification. Run `make bundle` to create `dist/Deckframe.zip`. Check the archive before distributing it as it includes the source, docs and examples.
+Deckframe is an MIT-licensed preview. Run `make check` for automated verification. Run `make bundle` to create `dist/Deckframe.zip` from the [preview manifest](hack/preview-files.txt). Check the contents of listed files before sharing, especially if you have edited the examples.
 
 [Design](docs/DESIGN.md) · [Roadmap](ROADMAP.md) · [Delivery evidence](docs/PHASES.md) · [Setup review](docs/setup-review.md) · [Contribute](CONTRIBUTING.md) · [License](LICENSE) · [Notices](NOTICE)
 

@@ -1,6 +1,8 @@
 """Exercise the CLI, emitted packages, handout and isolated build policies."""
 from pathlib import Path
 import json
+if not __debug__:
+    raise SystemExit("Export checks require Python assertions")
 import subprocess
 import tempfile
 import zipfile
