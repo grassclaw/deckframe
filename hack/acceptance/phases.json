@@ -1,0 +1,22 @@
+{
+  "M0": {
+    "gate": "hack/acceptance/m0.sh",
+    "tier": "e2e",
+    "requires": [
+      "rust",
+      "python3",
+      "poppler"
+    ],
+    "manual": false,
+    "skeleton": false
+  },
+  "M1": {
+    "gate": "hack/acceptance/office.md",
+    "tier": "viewer",
+    "requires": [
+      "PowerPoint for Mac"
+    ],
+    "manual": true,
+    "skeleton": false
+  }
+}

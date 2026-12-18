@@ -1,0 +1,1 @@
+Read the repository root SKILL.md for the presentation grammar and AGENTS.md before changing the compiler. Produce a source deck from the user's evidence. Use the existing schema and run the check command. Keep the native and browser targets on one layout pass. Do not embed executable user content.

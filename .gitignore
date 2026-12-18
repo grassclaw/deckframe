@@ -1,0 +1,13 @@
+/target/
+/hack/office/bin/
+/hack/office/obj/
+/dist/*
+!/dist/Studio.html
+!/dist/handoff.html
+!/dist/handoff.pdf
+!/dist/handoff.pptx
+/build/
+/.serena/
+.DS_Store
+__pycache__/
+*.pyc

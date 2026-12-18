@@ -1,0 +1,145 @@
+{
+  "$schema": "../deck.schema.json",
+  "title": "Mesa Creek Station",
+  "theme": "marine",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "The one-day handoff",
+      "subtitle": "Mesa Creek Station\nJanuary 2027",
+      "image": "mesa.jpg",
+      "alt": "Illustration of a crane lifting a module above a pipe rack at a fictional facility.",
+      "notes": "This is a fictional weekly review. Ask which trade needs an answer first."
+    },
+    {
+      "kind": "flow",
+      "title": "Two checks before the piping crew starts",
+      "subtitle": "The team needs a delivery commitment and an answer on the pipe support.",
+      "stages": [
+        [
+          {
+            "label": "Buyer",
+            "detail": "Jan 11"
+          },
+          {
+            "label": "Engineer",
+            "detail": "Jan 13"
+          }
+        ],
+        [
+          {
+            "label": "Valve V-14",
+            "detail": "Confirm Jan 14 arrival"
+          },
+          {
+            "label": "RFI 27",
+            "detail": "Resolve support location"
+          }
+        ],
+        [
+          {
+            "label": "Field review",
+            "detail": "Verify both inputs"
+          }
+        ],
+        [
+          {
+            "label": "Piping crew",
+            "detail": "Jan 15 planned start"
+          }
+        ]
+      ],
+      "takeaway": "Can the field team confirm both items before the crew mobilizes?",
+      "notes": "Walk the upper branch first. The lower branch is a separate request. A forecast does not authorize the crew to start."
+    },
+    {
+      "kind": "timeline",
+      "title": "Delivery leaves one calendar day before work",
+      "subtitle": "The buyer needs written confirmation before the field meeting.",
+      "ticks": [
+        "Jan 11",
+        "Jan 12",
+        "Jan 13",
+        "Jan 14",
+        "Jan 15",
+        "Jan 16"
+      ],
+      "rows": [
+        {
+          "label": "Buyer confirmation",
+          "start": 1,
+          "end": 1
+        },
+        {
+          "label": "RFI 27 response",
+          "start": 3,
+          "end": 3
+        },
+        {
+          "label": "Valve delivery",
+          "start": 4,
+          "end": 4,
+          "highlight": true
+        },
+        {
+          "label": "Piping starts",
+          "start": 5,
+          "end": 5
+        }
+      ],
+      "notes": "These are forecast dates and action deadlines. The dates do not describe work shifts."
+    },
+    {
+      "kind": "bars",
+      "title": "Two finishes moved later this week",
+      "subtitle": "Change from the previous forecast, in calendar days",
+      "unit": "days",
+      "rows": [
+        {
+          "label": "Valve delivery",
+          "value": 2
+        },
+        {
+          "label": "Discharge piping",
+          "value": 2
+        },
+        {
+          "label": "Instrument checks",
+          "value": -1
+        },
+        {
+          "label": "Mechanical completion",
+          "value": 0
+        }
+      ],
+      "notes": "The positive values are later finishes. They cannot be summed to estimate a project delay."
+    },
+    {
+      "kind": "statement",
+      "title": "Mechanical completion",
+      "value": "Jan 29",
+      "detail": "The forecast held steady this week. It remains two days later than the Jan 27 baseline.",
+      "notes": "Keep the weekly and baseline comparisons separate."
+    },
+    {
+      "kind": "list",
+      "title": "Who will close each open item?",
+      "subtitle": "Confirm the owner and due date before leaving the meeting.",
+      "items": [
+        {
+          "label": "Jan 11",
+          "detail": "The buyer confirms the valve delivery in writing."
+        },
+        {
+          "label": "Jan 13",
+          "detail": "The piping engineer answers RFI 27."
+        },
+        {
+          "label": "Jan 19",
+          "detail": "The quality lead confirms who will attend the walkdown."
+        }
+      ],
+      "notes": "Record confirmations in the action log. All data in this example is fictional."
+    }
+  ]
+}

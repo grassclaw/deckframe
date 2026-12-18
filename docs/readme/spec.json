@@ -1,0 +1,191 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grassclaw/markframe/main/spec.schema.json",
+  "palette": "spectral-navy",
+  "light_palette": "warm-paper",
+  "palette_overrides": {
+    "bg": "#092F3C",
+    "card": "#0C3845",
+    "subcard": "#0C3441",
+    "chip": "#10414D",
+    "border": "#316171",
+    "border_light": "#467580",
+    "fg": "#F7FCFC",
+    "muted": "#C1DBDE",
+    "dim": "#9FBDC4",
+    "teal": "#A1E6D4",
+    "cyan": "#97E6E2",
+    "blue": "#ADD8F5",
+    "amber": "#FFD59A",
+    "violet": "#CCCFFF",
+    "coral": "#FFB98F"
+  },
+  "light_palette_overrides": {
+    "bg": "#F0F6F6",
+    "card": "#FFFFFF",
+    "subcard": "#E4F1F0",
+    "chip": "#E1F3EE",
+    "border": "#B6CFD2",
+    "border_light": "#C9D6D9",
+    "fg": "#092F3C",
+    "muted": "#385569",
+    "dim": "#48606E",
+    "teal": "#00665E",
+    "cyan": "#006963",
+    "blue": "#214F76",
+    "amber": "#85410D",
+    "violet": "#554177",
+    "coral": "#903A15"
+  },
+  "hero": {
+    "wordmark": "Deckframe",
+    "headline": [
+      "Build a diagram",
+      "one click at a time."
+    ],
+    "subtitle": [
+      "Write Markdown or JSON. Present in HTML, share an",
+      "editable PowerPoint deck or print a PDF."
+    ],
+    "alt": "Deckframe. Present a diagram one step at a time from a single source.",
+    "mark": {
+      "view_box": "0 0 32 32",
+      "path": "M3 9H6V24H25V27H3Z M9 5H29V21H9Z",
+      "fill": "teal",
+      "tile_from": "subcard",
+      "tile_to": "chip",
+      "tile_border": "border",
+      "tile_sheen": false
+    },
+    "schematic": {
+      "title": "THE HANDOFF EXAMPLE",
+      "left": {
+        "title": "FILE",
+        "sub": "JSON"
+      },
+      "center": {
+        "title": "SLIDES",
+        "sub1": "6 slides",
+        "sub2": "18 views"
+      },
+      "right": {
+        "title": "EXPORT",
+        "sub": "3 ways"
+      },
+      "status": "HTML  /  PPTX  /  PDF",
+      "status_accent": "teal",
+      "status_pulse": false
+    }
+  },
+  "nav": [
+    {
+      "label": "Quick start",
+      "url": "#start",
+      "accent": "teal"
+    },
+    {
+      "label": "Formats",
+      "url": "#exports",
+      "accent": "cyan"
+    },
+    {
+      "label": "Markdown",
+      "url": "#write",
+      "accent": "teal"
+    },
+    {
+      "label": "Agent skill",
+      "url": "./SKILL.md",
+      "accent": "blue"
+    },
+    {
+      "label": "Build",
+      "url": "#build",
+      "accent": "teal"
+    }
+  ],
+  "blocks": {
+    "start": {
+      "type": "section",
+      "variant": "inline",
+      "level": 2,
+      "title": "Try the offline editor",
+      "anchor": "start",
+      "index": "01",
+      "accent": "teal"
+    },
+    "exports": {
+      "type": "section",
+      "variant": "inline",
+      "level": 2,
+      "title": "Choose your output",
+      "anchor": "exports",
+      "index": "02",
+      "accent": "teal"
+    },
+    "write": {
+      "type": "section",
+      "variant": "inline",
+      "level": 2,
+      "title": "Write a short talk",
+      "anchor": "write",
+      "index": "03",
+      "accent": "teal"
+    },
+    "assistants": {
+      "type": "section",
+      "variant": "inline",
+      "level": 2,
+      "title": "Work with a writing assistant",
+      "anchor": "assistants",
+      "index": "04",
+      "accent": "teal"
+    },
+    "build": {
+      "type": "section",
+      "variant": "inline",
+      "level": 2,
+      "title": "Build from source",
+      "anchor": "build",
+      "index": "05",
+      "accent": "teal"
+    },
+    "project": {
+      "type": "section",
+      "variant": "inline",
+      "level": 2,
+      "title": "Project resources",
+      "anchor": "project",
+      "index": "06",
+      "accent": "teal"
+    },
+    "outputs": {
+      "type": "table",
+      "variant": "booktabs",
+      "columns": [
+        "Format",
+        "Sample output",
+        "How it works"
+      ],
+      "rows": [
+        [
+          "HTML",
+          "6 slides, 18 views",
+          "Advance or rewind each step."
+        ],
+        [
+          "PowerPoint",
+          "18 editable slides",
+          "Brief fades connect successive views."
+        ],
+        [
+          "PDF",
+          "6 searchable pages",
+          "Each diagram is complete."
+        ]
+      ],
+      "copy_fallback": true,
+      "alt": "The six-slide example exports to interactive HTML, an 18-slide editable PowerPoint, or a six-page PDF."
+    }
+  },
+  "attribution": "footer"
+}

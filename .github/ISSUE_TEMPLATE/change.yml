@@ -1,0 +1,15 @@
+name: Propose a change
+description: Explain what a presenter needs to do.
+body:
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Current workflow and limitation
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Example input and expected result for each affected format
+    validations:
+      required: true

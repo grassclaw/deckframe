@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deckframe | A presentation in three formats</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(93%,1230px);font:17px/1.5 system-ui,sans-serif;color:#092f3c;background:#f0f6f6}
+nav,footer,.links{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+nav{padding:28px 0}nav b{font-size:25px;letter-spacing:-1.1px}nav span,footer{font-size:14px}
+main{display:grid;grid-template-columns:1fr 1.6fr;align-items:center;gap:4vw;margin:6vh auto 9vh}
+a{color:#00665e;font-weight:600;text-underline-offset:3px}
+h1{font-size:clamp(38px,4.5vw,64px);line-height:1.04;letter-spacing:-.055em;margin:0}
+h2{letter-spacing:-.03em;font-size:21px;margin:10px 0}
+p{color:#385569}figure{margin:0}figcaption{font-size:14px;color:#385569;margin-top:10px}
+.view{width:100%;aspect-ratio:16/9;margin-bottom:56px}iframe{display:block;width:100%;height:calc(100% + 56px);border:0;box-shadow:0 8px 26px #19344318}
+.cta{display:inline-block;background:#006e64;padding:12px 20px;border-radius:6px;text-decoration:none;color:white;margin-top:10px}
+.links{justify-content:start;font-size:15px;margin-top:20px}
+article{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4vw;padding:20px 0;border-top:1px solid #bdd0d2;font-size:15px}
+footer{border-top:1px solid #bdd0d2;padding:20px 0 30px}code{font-size:.9em}
+@media(max-width:880px){main,article{grid-template-columns:1fr;margin:20px 0}main{gap:35px}h1{max-width:15ch}}
+</style></head><body>
+<nav><b>Deckframe</b><span>Local preview, unreleased &nbsp; / &nbsp; <a href="README.md">Source guide</a></span></nav>
+<main><div><h1>Explain the diagram one step at a time.</h1>
+<p>Write a talk once. Present it in a browser, hand off an editable PowerPoint deck or print a PDF. The editor and compiler work offline.</p>
+<a class="cta" href="dist/Studio.html">Open Studio</a>
+<div class="links"><a href="dist/handoff.html">Play example</a><a href="dist/handoff.pptx">PowerPoint</a><a href="dist/handoff.pdf">PDF</a></div>
+</div>
+<figure><div class="view"><iframe src="dist/handoff.html#2.3" title="A fictional construction handoff, step three" allowfullscreen></iframe></div><figcaption>Try the arrows. Two checks converge before the piping crew starts.</figcaption></figure></main>
+<article><div><h2>Start a talk</h2><p>Open Studio, choose Short deck and edit a label. Select Replay slide to see the change. Save the source and download an export.</p><a href="docs/user/guide.md">Tutorial and controls</a></div>
+<div><h2>Use an assistant</h2><p>Give your writing tool the <a href="SKILL.md">authoring skill</a> and <a href="examples/start.json">sample source</a>. Ask for JSON and paste it in Studio. The compiler checks text fit before export.</p><a href="docs/DESIGN.md">How rendering works</a></div>
+<div><h2>Work from source</h2><p>With Rust installed, run <code>make demo</code> from the checkout. To build the editor, install the WebAssembly target and run <code>make studio</code>.</p><a href="docs/user/limitations.md">What the preview supports</a></div></article>
+<footer><a href="CHANGELOG.md">Release notes</a><a href="ROADMAP.md">Roadmap</a><a href="CONTRIBUTING.md">Contribute</a><a href="GOVERNANCE.md">Governance</a><a href="SECURITY.md">Report a problem</a><a href="LICENSE">License</a></footer>
+</body></html>

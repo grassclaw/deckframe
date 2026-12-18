@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="238" viewBox="0 0 860 238" fill="none">
+  <defs>
+    <linearGradient id="spec" x1="0" y1="0" x2="860" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#006963"/>
+      <stop offset="50%" stop-color="#214F76"/>
+      <stop offset="100%" stop-color="#554177"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="82%" cy="35%" r="50%">
+      <stop offset="0%" stop-color="#214F76" stop-opacity="0.20"/>
+      <stop offset="55%" stop-color="#554177" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#F0F6F6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="markTile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E4F1F0"/>
+      <stop offset="100%" stop-color="#E1F3EE"/>
+    </linearGradient>
+    <clipPath id="markTileClip">
+      <rect x="36" y="22" width="40" height="42" rx="10"/>
+    </clipPath>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#B6CFD2" fill-opacity="0.45"/>
+    </pattern>
+    <clipPath id="heroClip">
+      <rect width="860" height="238" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#heroClip)">
+    <rect width="860" height="238" fill="#F0F6F6"/>
+    <rect width="860" height="238" fill="url(#glow)"/>
+    <rect x="490" y="0" width="370" height="238" fill="url(#dots)"/>
+    <rect x="0" y="0" width="860" height="3" fill="url(#spec)"/>
+
+    <g clip-path="url(#markTileClip)">
+      <rect x="36" y="22" width="40" height="42" rx="10" fill="url(#markTile)"/>
+      <svg x="41" y="27" width="30" height="32" viewBox="0 0 32 32" preserveAspectRatio="xMidYMid meet">
+        <path fill="#00665E" d="M3 9H6V24H25V27H3Z M9 5H29V21H9Z"/>
+      </svg>
+    </g>
+    <rect x="36.5" y="22.5" width="39" height="41" rx="9.5" stroke="#B6CFD2" stroke-opacity="0.85" stroke-width="1"/>
+    <text x="86" y="40" fill="#092F3C" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="16" font-weight="700" letter-spacing="0.4">Deckframe</text>
+    <text x="86" y="57" fill="#006963" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.4"></text>
+    <text x="36" y="98" fill="#092F3C" font-family="Georgia, 'Times New Roman', serif" font-size="29" font-weight="700">Build a diagram</text>
+    <text x="36" y="131" fill="#092F3C" font-family="Georgia, 'Times New Roman', serif" font-size="29" font-weight="700">one click at a time.</text>
+    <text x="36" y="159" fill="#385569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5">Write Markdown or JSON. Present in HTML, share an</text>
+    <text x="36" y="178" fill="#385569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5">editable PowerPoint deck or print a PDF.</text>
+
+    <g transform="translate(36, 196)">
+
+    </g>
+    <g transform="translate(528, 38)">
+      <rect x="0" y="0" width="296" height="162" rx="12" fill="#FFFFFF" fill-opacity="0.92" stroke="#B6CFD2"/>
+      <text x="16" y="24" fill="#48606E" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10" letter-spacing="1.2">THE HANDOFF EXAMPLE</text>
+      <line x1="16" y1="34" x2="280" y2="34" stroke="#B6CFD2" stroke-width="1"/>
+
+      <rect x="16" y="54" width="76" height="44" rx="8" fill="#E4F1F0" stroke="#C9D6D9"/>
+      <text x="54" y="73" text-anchor="middle" fill="#006963" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="600">FILE</text>
+      <text x="54" y="88" text-anchor="middle" fill="#385569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10">JSON</text>
+
+      <line x1="92" y1="76" x2="112" y2="76" stroke="#006963" stroke-width="1.5"/>
+      <polygon points="112,72 119,76 112,80" fill="#006963"/>
+
+      <rect x="120" y="46" width="80" height="60" rx="8" fill="#E4F1F0" stroke="url(#spec)" stroke-width="1.5"/>
+      <text x="160" y="70" text-anchor="middle" fill="#092F3C" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="700">SLIDES</text>
+      <text x="160" y="85" text-anchor="middle" fill="#214F76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10">6 slides</text>
+      <text x="160" y="97" text-anchor="middle" fill="#554177" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10">18 views</text>
+
+      <line x1="200" y1="76" x2="218" y2="76" stroke="#554177" stroke-width="1.5"/>
+      <polygon points="218,72 225,76 218,80" fill="#554177"/>
+
+      <rect x="226" y="54" width="54" height="44" rx="8" fill="#E4F1F0" stroke="#C9D6D9"/>
+      <text x="253" y="73" text-anchor="middle" fill="#00665E" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="600">EXPORT</text>
+      <text x="253" y="88" text-anchor="middle" fill="#385569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10">3 ways</text>
+
+      <rect x="16" y="120" width="264" height="26" rx="6" fill="#F0F6F6" stroke="#B6CFD2"/>
+      <circle cx="30" cy="133" r="3" fill="#00665E"/>
+      <text x="41" y="137" fill="#385569" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10">HTML  /  PPTX  /  PDF</text>
+    </g>
+  </g>
+  <rect x="0.5" y="0.5" width="859" height="237" rx="14" stroke="#B6CFD2"/>
+</svg>

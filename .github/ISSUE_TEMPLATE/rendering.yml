@@ -1,0 +1,21 @@
+name: Rendering problem
+description: Report a layout or export issue with a minimal synthetic deck.
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: Platform, viewer and Deckframe revision
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Smallest non-sensitive source and steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true

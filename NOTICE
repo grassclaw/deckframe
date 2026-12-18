@@ -1,0 +1,3 @@
+Deckframe is distributed under the MIT license. The two unmodified Liberation Sans font files from pdfjs-dist/standard_fonts carry their own SIL Open Font License in fonts/LICENSE_LIBERATION. The illustration in examples/mesa.jpg was generated with ImageGen for a fictional facility example. It depicts no real project.
+
+See docs/THIRD-PARTY.txt for dependency license notices accompanying the Studio WebAssembly build.

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; frame-src 'self' data: blob:; style-src 'unsafe-inline'; font-src data:; img-src data:">
+<title>Deckframe Studio</title>
+<style>
+:root{--ink:#112b39;--edge:#c9d6d9;--teal:#007269;--pale:#e1f3ee}
+*{box-sizing:border-box}
+body,button,input,select,textarea{font:15px/1.45 system-ui,sans-serif;color:var(--ink);margin:0}
+body{background:#eff4f5}header,.row,.split,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.split{justify-content:space-between}
+header{background:white;border-bottom:1px solid var(--edge);padding:14px 2vw}
+.brand{font-size:23px;font-weight:730;letter-spacing:-1.2px;display:flex;align-items:center;gap:13px}.brand i{display:inline-block;width:28px;height:19px;border:2px solid white;background:var(--teal);box-shadow:-4px 4px 0 var(--ink);margin:0 0 3px 5px}
+.badge{font-size:13px;font-weight:500;color:#526b76;letter-spacing:0}
+button,select,input,textarea{background:white;border:1px solid #bcced1;border-radius:6px;font-size:14px;padding:8px 11px;max-width:100%;min-width:0}
+button,select{cursor:pointer}button{font-weight:600}button:hover,select:hover{border-color:var(--teal);background:var(--pale)}.primary{background:var(--teal);border-color:var(--teal);color:white}.primary:hover{background:#00584f}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+main{display:grid;grid-template-columns:clamp(340px,29vw,480px) minmax(0,1fr);height:calc(100dvh - 69px)}
+aside{background:white;border-right:1px solid var(--edge);overflow:auto;padding:18px 22px}
+section{padding:20px 2.3vw;overflow:auto}
+h1{font-size:clamp(23px,2vw,32px);letter-spacing:-.04em;margin:0}
+h2{font-size:18px;margin:0;letter-spacing:-.025em}
+nav{border-bottom:1px solid var(--edge);gap:15px;margin-bottom:14px}
+nav button{border:0;border-radius:0;border-bottom:3px solid transparent;padding:10px 5px}nav button[aria-pressed=true]{color:var(--teal);border-color:var(--teal)}
+iframe{border:0;display:block;width:100%;height:100%;background:#101920}
+.screen{width:100%;max-width:calc((100dvh - 325px)*16/9);min-width:min(100%,580px);margin:16px auto;height:auto;border-radius:7px;box-shadow:0 6px 22px #14324415;overflow:hidden}
+.matte{width:100%;aspect-ratio:16/9;position:relative;margin-bottom:56px}.matte iframe{position:absolute;inset:0;height:calc(100% + 56px)}
+.matte iframe:fullscreen{height:100%;width:100%}
+label{display:block;font-size:13px;font-weight:600;line-height:1.45;margin:0 0 11px}label input:not([type=checkbox]),label textarea,label select{display:block;width:100%;margin-top:5px}
+textarea{display:block;width:100%;resize:vertical}#source{min-height:60dvh;font:13px/1.6 ui-monospace,monospace;tab-size:2}
+fieldset{border:none;padding:13px 0 4px;margin:0;border-top:1px solid #dce6e6;min-width:0}legend{font-size:14px;color:var(--teal);font-weight:650;padding:0 10px 0 0}
+.row label{flex:1}.small button{font-size:13px;padding:5px 9px}
+small,p,#status{color:#4a6471;font-size:14px}p{margin:12px 0;max-width:75ch}summary{font-size:14px;cursor:pointer;font-weight:600}
+details{margin-bottom:14px}details[open] summary{margin-bottom:10px}
+#settings{margin:12px 0 6px}.wide{width:100%}.gap{margin-bottom:14px}
+#status{margin:12px 0;overflow-wrap:anywhere}#status.error{color:#a13210;font-weight:600;background:#fff2e9;padding:10px}
+#record{font-size:14px;font-weight:600}#record input{vertical-align:middle;accent-color:var(--teal)}
+a{color:var(--teal)}
+dialog{border:1px solid var(--edge);border-radius:12px;padding:24px;width:min(92vw,630px);color:var(--ink)}
+dialog::backdrop{background:#1234}
+#formats{margin:14px 0}#formats button{padding:9px 17px}
+#prompt{min-height:160px;margin-top:15px}
+@media(max-width:960px){main{display:flex;flex-direction:column;height:auto}section{order:-1;overflow:visible;padding:16px}.screen{max-width:100%}aside{overflow:visible;border-top:1px solid var(--edge)}header{padding:10px 16px}header button,section button{font-size:13px;padding:7px 10px}.badge{display:none}section p{font-size:13px}}
+@media(max-width:480px){header .row{gap:5px}.brand{font-size:20px}#formats button{padding:7px 12px}.screen{margin:12px 0}section{padding:10px}.row,.split{gap:6px}}
+</style></head><body>
+<header><div class="brand"><i></i>Deckframe <span class="badge">Local studio &nbsp; / &nbsp; Preview</span></div>
+<div class="row"><button id="help">Authoring guide</button><button id="open">Open file</button><button id="images">Add image</button><button id="save">Save source</button></div></header>
+<main><aside>
+<nav><button id="edit" aria-pressed="true">Edit slide</button><button id="code" aria-pressed="false">Source</button></nav>
+<div id="form">
+<details><summary>Deck title and theme</summary><div id="settings"></div></details>
+<select id="select" aria-label="Choose slide" class="wide gap"></select>
+<div class="split small gap"><div class="row small"><button id="up">Move up</button><button id="down">Down</button></div><button id="remove">Remove slide</button></div>
+<div id="fields"></div>
+<div class="row"><select id="type" aria-label="New slide type"><option>flow</option><option>list</option><option>bars</option><option>timeline</option><option>statement</option><option>cover</option></select><button id="add">Add slide</button></div>
+</div>
+<div id="raw" hidden><label>Source format<select id="syntax"><option value="json">JSON</option><option value="md">Markdown</option></select></label><textarea id="source" aria-label="Deck source" spellcheck="false"></textarea>
+<p>Use JSON for diagrams with branches. The Markdown subset supports headings, rows and linear flows.</p></div>
+<p>Edits stay in this tab. Save your source before closing or reloading. Keep images alongside the source file.</p>
+</aside>
+<section>
+<div class="split"><h1 id="title">Presentation preview</h1><div class="row"><button id="restart">Replay slide</button><button class="primary" id="present">Present from start</button></div></div>
+<div class="screen"><div class="matte"><iframe id="stage" title="Slide player" sandbox="allow-scripts" allowfullscreen></iframe></div></div>
+<div id="status" role="status">Starting the local compiler…</div>
+<div class="split"><h2>Export deck</h2><div class="row"><select id="steps" aria-label="Step policy"><option value="0">Steps in HTML and PPTX</option><option value="1">Every step in all formats</option><option value="2">Completed slides only</option></select>
+<label id="record" style="margin:0"><input id="omit" type="checkbox"> Omit notes</label></div></div>
+<div id="formats" class="row"><button class="primary" data-output="0">HTML</button><button data-output="1">PowerPoint</button><button data-output="2">PDF</button></div>
+<p>Advance with a click or the arrow keys. Use Shift and an arrow to skip builds. Notes are visible on screen when opened. The PDF always excludes notes.</p>
+<div class="row small"><b>Examples</b><button id="example">Construction</button><button id="blank">Short deck</button><button id="md">Markdown</button></div>
+</section></main>
+<dialog id="guide"><div class="split"><h2>Author a deck</h2><button id="close">Close</button></div>
+<p>Choose a slide and change its fields. Each flow stage appears on a click. Parallel rows can merge into one step or split into branches. For extra rows, edit the arrays under Source. A timeline uses one-based tick positions and includes both ends.</p>
+<p>Use Open source with local JSON or Markdown. Add a PNG or JPG to use it on a cover, then set its file name and alt text. The player crops the center. Other files stay on your device.</p>
+<p>HTML runs offline. PowerPoint uses editable objects on successive slides. Select Completed slides only for a compact version. If a label is too long, shorten it to fit before exporting.</p>
+<p>Give a writing assistant this prompt with your own material and an example source.</p>
+<textarea id="prompt" readonly>Draft a Deckframe presentation using the attached example as the format. Return only JSON. Preserve the supplied facts. Title each slide with the key finding and put speaking cues in notes. Use 2 to 4 flow stages and one short label per node. No extra keys. End with a specific question or action.</textarea>
+</dialog>
+<input id="files" type="file" accept=".md,.json" hidden><input id="asset" type="file" accept=".jpg,.jpeg,.png" hidden multiple>
+<script>const wasm='@@WASM@@',photo='@@PHOTO@@',examples=@@EXAMPLES@@;</script>
+<script>@@JS@@</script></body></html>

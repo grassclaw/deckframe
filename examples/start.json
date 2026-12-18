@@ -1,0 +1,40 @@
+{
+  "title": "Project handoff",
+  "theme": "cobalt",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Project handoff",
+      "subtitle": "A short walkthrough"
+    },
+    {
+      "kind": "flow",
+      "title": "Two checks before the handoff",
+      "stages": [
+        [
+          {
+            "label": "Scope",
+            "detail": "Check the brief"
+          },
+          {
+            "label": "Dates",
+            "detail": "Confirm the plan"
+          }
+        ],
+        [
+          {
+            "label": "Review",
+            "detail": "Resolve open issues"
+          }
+        ],
+        [
+          {
+            "label": "Handoff",
+            "detail": "Name the next owner"
+          }
+        ]
+      ],
+      "notes": "Who can confirm both inputs?"
+    }
+  ]
+}
