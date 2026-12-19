@@ -128,6 +128,8 @@ Deckframe is an MIT-licensed preview. Run `make check` for automated verificatio
 
 [Design](docs/DESIGN.md) · [Roadmap](ROADMAP.md) · [Delivery evidence](docs/PHASES.md) · [Setup review](docs/setup-review.md) · [Contribute](CONTRIBUTING.md) · [License](LICENSE) · [Notices](NOTICE)
 
+Sibling tools: [Markframe](https://github.com/grassclaw/markframe) draws the artwork in this README, and [Mailframe](https://github.com/grassclaw/mailframe) builds HTML mail with an animated hero.
+
 <details>
 <summary>Regenerate the README artwork</summary>
 
