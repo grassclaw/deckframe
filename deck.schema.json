@@ -239,6 +239,11 @@
         "null"
       ]
     },
+    "brand": {
+      "default": null,
+      "description": "Relative path to a brand file, from the folder this source is in. Its colors replace the theme.",
+      "type": "string"
+    },
     "slides": {
       "items": {
         "$ref": "#/$defs/Slide"

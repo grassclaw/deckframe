@@ -1,0 +1,63 @@
+{
+  "$schema": "../../deck.schema.json",
+  "title": "Tarnbeck Cycles",
+  "brand": "brand.json",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Spring service plan",
+      "subtitle": "Tarnbeck Cycles\nFictional example, March 2027",
+      "notes": "Tarnbeck Cycles is a fictional bike shop. The colors come from brand.json."
+    },
+    {
+      "kind": "flow",
+      "title": "Every bike passes two checks",
+      "subtitle": "A mechanic signs both before the customer is called.",
+      "stages": [
+        [
+          {"label": "Brakes", "detail": "Pads and cables"},
+          {"label": "Gears", "detail": "Index and chain"}
+        ],
+        [{"label": "Test ride", "detail": "Ten minutes"}],
+        [{"label": "Collection", "detail": "Call the customer"}]
+      ],
+      "takeaway": "Who signs the test ride on Saturdays?",
+      "notes": "Ask who covers the weekend shift."
+    },
+    {
+      "kind": "timeline",
+      "title": "The busy weeks are in March",
+      "subtitle": "Weeks of the spring service window.",
+      "ticks": ["Wk 1", "Wk 2", "Wk 3", "Wk 4", "Wk 5", "Wk 6"],
+      "rows": [
+        {"label": "Bookings open", "start": 1, "end": 2},
+        {"label": "Full workshop", "start": 2, "end": 5, "highlight": true},
+        {"label": "Walk-ins only", "start": 5, "end": 6}
+      ]
+    },
+    {
+      "kind": "bars",
+      "title": "Services booked against last spring",
+      "unit": "Change in bookings, percent",
+      "rows": [
+        {"label": "Full service", "value": 18},
+        {"label": "Brake service", "value": 6},
+        {"label": "Wheel build", "value": -4}
+      ]
+    },
+    {
+      "kind": "list",
+      "title": "What we need this week",
+      "items": [
+        {"label": "Parts", "detail": "Order brake pads before the first full week."},
+        {"label": "Rota", "detail": "Name a second mechanic for Saturdays."}
+      ]
+    },
+    {
+      "kind": "statement",
+      "title": "Turnaround",
+      "value": "2 days",
+      "detail": "The target from drop-off to collection during the spring window."
+    }
+  ]
+}
