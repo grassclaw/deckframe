@@ -81,7 +81,7 @@ fn run(task: Task) -> Result<Value> {
                 .open(&source)
                 .with_context(|| format!("cannot create {}", source.display()))?
                 .write_all(content.as_bytes())?;
-            return Ok(json!({"created":source}));
+            return Ok(json!({"created":source,"outputs":[source]}));
         }
         Task::Check { source } => (source, None),
         Task::Build {
@@ -134,11 +134,32 @@ fn run(task: Task) -> Result<Value> {
         json!({"title":show.title,"slides":show.slides.len(),"builds":show.frames(true).len(),"outputs":files}),
     )
 }
+// The fields every command reports with --json, shared with the sibling tools.
+fn envelope(mut result: Value, command: &str, errors: &[&str]) -> Value {
+    result["tool"] = json!("deckframe");
+    result["version"] = json!(env!("CARGO_PKG_VERSION"));
+    result["command"] = json!(command);
+    result["ok"] = json!(errors.is_empty());
+    result["errors"] = json!(errors);
+    for list in ["outputs", "warnings"] {
+        if result.get(list).is_none() {
+            result[list] = json!([])
+        }
+    }
+    result
+}
 fn main() {
     let args = Args::parse();
     let schema = matches!(args.task, Task::Schema);
+    let command = match args.task {
+        Task::Init { .. } => "init",
+        Task::Schema => "schema",
+        Task::Check { .. } => "check",
+        Task::Build { .. } => "build",
+    };
     match run(args.task) {
-        Ok(v) if args.json || schema => println!("{v:#}"),
+        Ok(v) if schema => println!("{v:#}"),
+        Ok(v) if args.json => println!("{:#}", envelope(v, command, &[])),
         Ok(v) if v.get("created").is_some() => {
             println!("Created {}", v["created"].as_str().unwrap())
         }
@@ -155,7 +176,8 @@ fn main() {
         }
         Err(e) => {
             if args.json {
-                println!("{}", json!({"error":format!("{e:#}")}))
+                let error = format!("{e:#}");
+                println!("{}", envelope(json!({"error":error}), command, &[&error]))
             } else {
                 eprintln!("deckframe: {e:#}")
             }

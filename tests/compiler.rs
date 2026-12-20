@@ -26,6 +26,8 @@ fn bad(raw: &str, reason: &str) {
     assert!(!p.status.success());
     let reply: Value = serde_json::from_slice(&p.stdout).unwrap();
     assert!(reply["error"].as_str().unwrap().contains(reason), "{reply}");
+    assert_eq!(reply["ok"], false);
+    assert_eq!(reply["errors"][0], reply["error"]);
     assert!(!out.exists());
 }
 #[test]
@@ -119,4 +121,24 @@ fn handles_path_with_spaces() {
     assert!(check.status.success());
     let data: Value = serde_json::from_slice(&check.stdout).unwrap();
     assert_eq!(data["builds"], 4);
+}
+#[test]
+fn json_reports_the_shared_fields() {
+    let p = run(&["check", "examples/start.json", "--json"]);
+    let reply: Value = serde_json::from_slice(&p.stdout).unwrap();
+    assert!(p.status.success(), "{reply}");
+    assert_eq!(reply["tool"], "deckframe");
+    assert_eq!(reply["version"], env!("CARGO_PKG_VERSION"));
+    assert_eq!(reply["command"], "check");
+    assert_eq!(reply["ok"], true);
+    assert_eq!(reply["slides"], 2);
+    for list in ["errors", "warnings", "outputs"] {
+        assert!(reply[list].as_array().unwrap().is_empty(), "{reply}");
+    }
+    let dir = tempdir().unwrap();
+    let path = dir.path().join("new.json");
+    let p = run(&["init", path.to_str().unwrap(), "--json"]);
+    let reply: Value = serde_json::from_slice(&p.stdout).unwrap();
+    assert_eq!(reply["command"], "init");
+    assert_eq!(reply["outputs"][0], path.to_str().unwrap());
 }
