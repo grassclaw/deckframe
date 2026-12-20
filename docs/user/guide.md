@@ -20,7 +20,7 @@ deckframe build examples/handoff.json -o walkthrough --format pdf --steps all
 deckframe schema
 ```
 
-Init refuses to replace a file. Check parses and measures without exporting. Build replaces matching outputs after preparing all requested files. The output directory defaults to dist. Format accepts all, html, pptx or pdf. Steps accepts auto, all or final. JSON mode reports the title, logical slide count, full build count and paths, even when the requested target collapses steps. Source errors return exit code 1. Command syntax errors come from the argument parser. The schema describes the grammar, while check also measures renderable text and validates numeric ranges, links and layout.
+Init refuses to replace a file. Check parses and measures without exporting. Build replaces matching outputs after preparing all requested files. The output directory defaults to dist. Format accepts all, html, pptx or pdf. Steps accepts auto, all or final. JSON mode reports the title, logical slide count, full build count and paths, even when the requested target collapses steps. Every JSON result also carries tool, version, command, ok, errors and warnings, with three exceptions. Schema prints only the schema. A command syntax error prints usage text and exits with code 2. Help and version print plain text and exit with code 0. A failure prints the same object with ok set to false and the message in errors. Init lists the file it created in outputs. Source errors return exit code 1. Command syntax errors come from the argument parser. The schema describes the grammar, while check also measures renderable text and validates numeric ranges, links and layout.
 
 ## What to write
 
