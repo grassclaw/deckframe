@@ -33,7 +33,7 @@ When no compiler is available, return valid JSON as the complete answer unless t
 
 ## Grammar
 
-Use marine, cobalt or plum for the theme. A deck has a title and an array of slides. Every slide has a kind and title. Optional subtitle and notes are strings. Use one-line titles, ideally under 40 characters. Leave out absent fields. No blank titles.
+Use marine, cobalt or plum for the theme. When the user supplies a brand file, set brand to its relative path from the source's folder and omit theme. The brand's colors replace the theme. Never invent a brand file or its colors. A deck has a title and an array of slides. Every slide has a kind and title. Optional subtitle and notes are strings. Use one-line titles, ideally under 40 characters. Leave out absent fields. No blank titles.
 
 - cover can add a local PNG or JPEG file name in image with descriptive alt text in alt.
 - flow takes stages, an array of 2 to 4 arrays. Each contains 1 to 3 objects with label and optional detail. Consecutive columns must have equal counts or one must be a single node. Aim for labels under 14 characters and details under 21. Optional takeaway is a short final line.
@@ -46,4 +46,4 @@ For plain Markdown use one # cover and ## headings for subsequent slides. Use + 
 
 ## Compile and check
 
-If a checkout and Rust are available, write the source, run `cargo run --locked -- check talk.json --json`, fix any overflow or field errors, then run `cargo run --locked -- build talk.json`. With `--json`, read `ok`, `errors` and `warnings` before trusting `outputs`. Use `--no-notes` when speaker notes are private. Use `--steps final` for a compact deck, or `--steps all` to print every build. Without compiler access, present your response as source only. Never claim a file was produced or rendered unless you verified it. When possible, review the first and last builds, text fit and all dates in the actual outputs.
+If a checkout and Rust are available, write the source, run `cargo run --locked -- check talk.json --json`, fix any overflow or field errors, then run `cargo run --locked -- build talk.json`. Add `--brand brand.json` to either command to apply a brand file without editing the source. With `--json`, read `ok`, `errors` and `warnings` before trusting `outputs`. Use `--no-notes` when speaker notes are private. Use `--steps final` for a compact deck, or `--steps all` to print every build. Without compiler access, present your response as source only. Never claim a file was produced or rendered unless you verified it. When possible, review the first and last builds, text fit and all dates in the actual outputs.

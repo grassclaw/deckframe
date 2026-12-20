@@ -21,7 +21,7 @@ JSON or Markdown   ->  typed deck  ->  validated scene per slide
 The player owns time. The compiler owns positions, colors, wrapping and page membership. No format reads another format's output.
 
 ## 5. Subsystems
-The schema describes syntax. Semantic checks reject unknown fields, malformed paths and text that fails the layout budget before writing artifacts. Asset paths are relative to the source directory. See [rendering](design/rendering.md) for geometry and export semantics.
+The schema describes syntax. Semantic checks reject unknown fields, malformed paths and text that fails the layout budget before writing artifacts. Asset paths are relative to the source directory. A brand file is a second, optional input shared with sibling tools. The scene derives one palette from its four colors, so no renderer knows whether a theme or a brand chose the colors. When the brand's ink on its paper reaches 4.5:1, every derived text color reaches 4.5:1 on its ground. When it does not, the deck builds with a warning and its text may be unreadable. See [rendering](design/rendering.md) for geometry and export semantics.
 
 ## 6. Repository boundary
 One Rust package owns the command, source grammar, example and local renderers. It links no office automation or model SDK. Consumers use files and the JSON CLI result. Browser and office viewers are downstream readers.

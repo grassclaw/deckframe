@@ -17,6 +17,8 @@ deckframe build talk.json --format html
 deckframe build examples/handoff.json -o dist
 deckframe build examples/handoff.json -o handout --steps final --no-notes
 deckframe build examples/handoff.json -o walkthrough --format pdf --steps all
+deckframe build examples/branded/tarnbeck.json
+deckframe check talk.json --brand examples/branded/brand.json
 deckframe schema
 ```
 
@@ -24,7 +26,13 @@ Init refuses to replace a file. Check parses and measures without exporting. Bui
 
 ## What to write
 
-Use [the complete fixture](../../examples/handoff.json) alongside [the skill](../../SKILL.md). JSON requires title and slides. Theme defaults to marine. Cobalt and plum change color families. A slide takes a title, kind, optional notes, and usually a subtitle.
+Use [the complete fixture](../../examples/handoff.json) alongside [the skill](../../SKILL.md). JSON requires title and slides. Theme defaults to marine. Cobalt and plum change color families.
+
+A [brand file](../../examples/branded/brand.json) replaces the theme with your own colors. It follows [the brand schema](../../brand.schema.json): format version 1, a name, and primary, ink and paper as six-digit hex colors, with an optional secondary. Ink must have a lower WCAG 2 relative luminance than paper. Unknown keys are refused at every level except under voice, which takes any name. The mark, fonts and voice in the file are checked against the schema and are for other tools.
+
+Name the file in JSON as brand, or pass `--brand` to check and build. In the source, brand is a relative path read from the source's folder. A blank or absolute path is refused, even when the flag is also given. The path may contain `..` on purpose, so one brand file can serve several projects. The file must be a regular file of at most 1 MB. An error about a brand file can quote the value it refused, so build only sources you trust to name the file. The flag wins over the source, and a brand wins over theme. Markdown has no field for it, so use the flag.
+
+Ink and paper become the grounds and the text. Primary is the accent and secondary marks highlights and positive bars. When ink on paper reaches 4.5:1, Deckframe moves each accent toward ink or paper, and the flow tint toward paper, until all text reads at 4.5:1 on its ground. A brand whose ink and paper are closer than that builds with a warning and text that may be unreadable. See [the branded example](../../examples/branded/tarnbeck.json). A slide takes a title, kind, optional notes, and usually a subtitle.
 
 | Kind | Fields | What advances |
 | --- | --- | --- |

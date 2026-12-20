@@ -36,10 +36,18 @@ enum Task {
     /// Emit the source JSON Schema.
     Schema,
     /// Parse, measure and check links without writing files.
-    Check { source: PathBuf },
+    Check {
+        source: PathBuf,
+        /// A brand file. It wins over the one the source names.
+        #[arg(long)]
+        brand: Option<PathBuf>,
+    },
     /// Compile a source file to one or all targets.
     Build {
         source: PathBuf,
+        /// A brand file. It wins over the one the source names.
+        #[arg(long)]
+        brand: Option<PathBuf>,
         #[arg(long, short, default_value = "all")]
         format: Format,
         #[arg(long, short = 'o', default_value = "dist")]
@@ -67,7 +75,7 @@ enum Steps {
 }
 
 fn run(task: Task) -> Result<Value> {
-    let (source, build) = match task {
+    let (source, brand, build) = match task {
         Task::Schema => return Ok(serde_json::to_value(schemars::schema_for!(model::Deck))?),
         Task::Init { source } => {
             let content = match source.extension().and_then(|e| e.to_str()) {
@@ -83,21 +91,34 @@ fn run(task: Task) -> Result<Value> {
                 .write_all(content.as_bytes())?;
             return Ok(json!({"created":source,"outputs":[source]}));
         }
-        Task::Check { source } => (source, None),
+        Task::Check { source, brand } => (source, brand, None),
         Task::Build {
             source,
+            brand,
             format,
             out_dir,
             steps,
             no_notes,
-        } => (source, Some((format, out_dir, steps, no_notes))),
+        } => (source, brand, Some((format, out_dir, steps, no_notes))),
     };
     let deck = model::read(&source)?;
     let base = source
         .parent()
         .filter(|dir| !dir.as_os_str().is_empty())
         .unwrap_or(Path::new("."));
-    let mut show = scene::layout(deck, base)?;
+    if let Some(named) = deck.brand.as_deref() {
+        ensure!(!model::blank(named), "brand must be a path to a brand file");
+        let named = Path::new(named);
+        ensure!(
+            named.is_relative() && !named.has_root(),
+            "brand in a source is a path from the source's folder, not an absolute one"
+        );
+    }
+    let brand = brand
+        .or_else(|| deck.brand.as_ref().map(|path| base.join(path)))
+        .map(|path| model::read_brand(&path))
+        .transpose()?;
+    let mut show = scene::layout(deck, base, brand.as_ref())?;
     let mut files = Vec::new();
     if let Some((format, dir, steps, strip)) = build {
         if strip {
@@ -130,9 +151,11 @@ fn run(task: Task) -> Result<Value> {
             files.push(path)
         }
     }
-    Ok(
-        json!({"title":show.title,"slides":show.slides.len(),"builds":show.frames(true).len(),"outputs":files}),
-    )
+    let mut result = json!({"title":show.title,"slides":show.slides.len(),"builds":show.frames(true).len(),"outputs":files,"warnings":show.warnings});
+    if let Some(brand) = brand {
+        result["brand"] = json!(brand.name)
+    }
+    Ok(result)
 }
 // The fields every command reports with --json, shared with the sibling tools.
 fn envelope(mut result: Value, command: &str, errors: &[&str]) -> Value {
@@ -172,6 +195,9 @@ fn main() {
             );
             for f in v["outputs"].as_array().unwrap() {
                 println!("  {}", f.as_str().unwrap())
+            }
+            for w in v["warnings"].as_array().unwrap() {
+                eprintln!("deckframe: warning: {}", w.as_str().unwrap())
             }
         }
         Err(e) => {

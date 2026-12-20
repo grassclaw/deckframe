@@ -53,7 +53,11 @@ fn image_bytes(_: &Path, name: &str) -> Result<Vec<u8>> {
 fn compile(raw: &[u8], md: bool, target: u8, mode: u8, omit: bool) -> Result<Vec<u8>> {
     let path = if md { "deck.md" } else { "deck.json" };
     let deck = model::parse(Path::new(path), std::str::from_utf8(raw)?)?;
-    let mut show = scene::layout(deck, Path::new("."))?;
+    ensure!(
+        deck.brand.is_none(),
+        "a brand file needs the command line, remove brand to preview"
+    );
+    let mut show = scene::layout(deck, Path::new("."), None)?;
     if omit {
         for slide in &mut show.slides {
             slide.notes.clear()

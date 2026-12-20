@@ -21,6 +21,7 @@ README.md
 ROADMAP.md
 SECURITY.md
 SKILL.md
+brand.schema.json
 deck.schema.json
 dist/Studio.html
 dist/handoff.html
@@ -62,6 +63,8 @@ docs/reveal.gif
 docs/setup-review.md
 docs/user/guide.md
 docs/user/limitations.md
+examples/branded/brand.json
+examples/branded/tarnbeck.json
 examples/handoff.json
 examples/mesa.jpg
 examples/start.json

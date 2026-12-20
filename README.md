@@ -85,6 +85,14 @@ Save this as `talk.md`. From the checkout, run `cargo run --locked -- build talk
 
 [Markdown example](examples/start.md) · [Starter JSON](examples/start.json) · [JSON Schema](deck.schema.json)
 
+**Use your own colors.** A [brand file](examples/branded/brand.json) names a primary color, an optional secondary color, ink and paper. The format is [brand.schema.json](brand.schema.json), written to be shared between tools. Pass it with `--brand brand.json`, or name it in a JSON source as `"brand": "brand.json"`. Deckframe draws all three outputs in those colors. When ink on paper reaches 4.5:1, it moves each accent toward ink or paper until all text does too. Otherwise it builds with a warning. A brand wins over `theme`. Tarnbeck Cycles is a fictional shop.
+
+```sh
+cargo run --locked -- build examples/branded/tarnbeck.json
+```
+
+[Branded example](examples/branded/tarnbeck.json) · [Brand file schema](brand.schema.json)
+
 <!-- markframe:block:assistants:start -->
 <a id="assistants"></a>
 
